@@ -1,0 +1,119 @@
+<html>
+<head>
+<title>TaskManager.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+TaskManager.java</font>
+</center></td></tr></table>
+<pre>
+<span class="s1">import </span><span class="s0">java</span><span class="s2">.</span><span class="s0">util</span><span class="s2">.</span><span class="s0">ArrayList</span><span class="s2">;</span>
+<span class="s1">import </span><span class="s0">java</span><span class="s2">.</span><span class="s0">util</span><span class="s2">.</span><span class="s0">HashMap</span><span class="s2">;</span>
+    <span class="s1">public class </span><span class="s0">TaskManager </span><span class="s2">{</span>
+
+        <span class="s1">private final </span><span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">tasks</span><span class="s2">;</span>
+        <span class="s1">private final </span><span class="s0">HashMap</span><span class="s2">&lt;</span><span class="s0">Integer</span><span class="s2">, </span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">taskMap</span><span class="s2">;</span>
+
+        <span class="s1">public </span><span class="s0">TaskManager</span><span class="s2">() {</span>
+            <span class="s0">tasks </span><span class="s2">= </span><span class="s1">new </span><span class="s0">ArrayList</span><span class="s2">&lt;&gt;();</span>
+            <span class="s0">taskMap </span><span class="s2">= </span><span class="s1">new </span><span class="s0">HashMap</span><span class="s2">&lt;&gt;();</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public void </span><span class="s0">addTask</span><span class="s2">(</span><span class="s0">Task task</span><span class="s2">) {</span>
+            <span class="s0">tasks</span><span class="s2">.</span><span class="s0">add</span><span class="s2">(</span><span class="s0">task</span><span class="s2">);</span>
+            <span class="s0">taskMap</span><span class="s2">.</span><span class="s0">put</span><span class="s2">(</span><span class="s0">task</span><span class="s2">.</span><span class="s0">getId</span><span class="s2">(), </span><span class="s0">task</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public </span><span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">getAllTasks</span><span class="s2">() {</span>
+            <span class="s1">return new </span><span class="s0">ArrayList</span><span class="s2">&lt;&gt;(</span><span class="s0">tasks</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public </span><span class="s0">Task findTaskById</span><span class="s2">(</span><span class="s1">int </span><span class="s0">id</span><span class="s2">) {</span>
+            <span class="s1">return </span><span class="s0">taskMap</span><span class="s2">.</span><span class="s0">get</span><span class="s2">(</span><span class="s0">id</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public boolean </span><span class="s0">deleteTask</span><span class="s2">(</span><span class="s1">int </span><span class="s0">id</span><span class="s2">) {</span>
+            <span class="s0">Task task </span><span class="s2">= </span><span class="s0">taskMap</span><span class="s2">.</span><span class="s0">remove</span><span class="s2">(</span><span class="s0">id</span><span class="s2">);</span>
+
+            <span class="s1">if </span><span class="s2">(</span><span class="s0">task </span><span class="s2">== </span><span class="s1">null</span><span class="s2">) {</span>
+                <span class="s1">return false</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s0">tasks</span><span class="s2">.</span><span class="s0">remove</span><span class="s2">(</span><span class="s0">task</span><span class="s2">);</span>
+            <span class="s1">return true</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public boolean </span><span class="s0">toggleTaskStatus</span><span class="s2">(</span><span class="s1">int </span><span class="s0">id</span><span class="s2">) {</span>
+            <span class="s0">Task task </span><span class="s2">= </span><span class="s0">findTaskById</span><span class="s2">(</span><span class="s0">id</span><span class="s2">);</span>
+
+            <span class="s1">if </span><span class="s2">(</span><span class="s0">task </span><span class="s2">== </span><span class="s1">null</span><span class="s2">) {</span>
+                <span class="s1">return false</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s0">task</span><span class="s2">.</span><span class="s0">setCompleted</span><span class="s2">(!</span><span class="s0">task</span><span class="s2">.</span><span class="s0">isCompleted</span><span class="s2">());</span>
+            <span class="s1">return true</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public </span><span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">searchTasks</span><span class="s2">(</span><span class="s0">String keyword</span><span class="s2">) {</span>
+            <span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">results </span><span class="s2">= </span><span class="s1">new </span><span class="s0">ArrayList</span><span class="s2">&lt;&gt;();</span>
+
+            <span class="s1">for </span><span class="s2">(</span><span class="s0">Task task </span><span class="s2">: </span><span class="s0">tasks</span><span class="s2">) {</span>
+                <span class="s1">if </span><span class="s2">(</span><span class="s0">task</span><span class="s2">.</span><span class="s0">getTitle</span><span class="s2">()</span>
+                        <span class="s2">.</span><span class="s0">toLowerCase</span><span class="s2">()</span>
+                        <span class="s2">.</span><span class="s0">contains</span><span class="s2">(</span><span class="s0">keyword</span><span class="s2">.</span><span class="s0">toLowerCase</span><span class="s2">())) {</span>
+                    <span class="s0">results</span><span class="s2">.</span><span class="s0">add</span><span class="s2">(</span><span class="s0">task</span><span class="s2">);</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s1">return </span><span class="s0">results</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">public </span><span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">sortTasksByPriority</span><span class="s2">() {</span>
+            <span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">sorted </span><span class="s2">= </span><span class="s1">new </span><span class="s0">ArrayList</span><span class="s2">&lt;&gt;(</span><span class="s0">tasks</span><span class="s2">);</span>
+
+            <span class="s1">for </span><span class="s2">(</span><span class="s1">int </span><span class="s0">i </span><span class="s2">= </span><span class="s3">1</span><span class="s2">; </span><span class="s0">i </span><span class="s2">&lt; </span><span class="s0">sorted</span><span class="s2">.</span><span class="s0">size</span><span class="s2">(); </span><span class="s0">i</span><span class="s2">++) {</span>
+                <span class="s0">Task current </span><span class="s2">= </span><span class="s0">sorted</span><span class="s2">.</span><span class="s0">get</span><span class="s2">(</span><span class="s0">i</span><span class="s2">);</span>
+                <span class="s1">int </span><span class="s0">j </span><span class="s2">= </span><span class="s0">i </span><span class="s2">- </span><span class="s3">1</span><span class="s2">;</span>
+
+                <span class="s1">while </span><span class="s2">(</span><span class="s0">j </span><span class="s2">&gt;= </span><span class="s3">0 </span><span class="s2">&amp;&amp;</span>
+                        <span class="s0">getPriorityRank</span><span class="s2">(</span><span class="s0">sorted</span><span class="s2">.</span><span class="s0">get</span><span class="s2">(</span><span class="s0">j</span><span class="s2">).</span><span class="s0">getPriority</span><span class="s2">())</span>
+                                <span class="s2">&gt; </span><span class="s0">getPriorityRank</span><span class="s2">(</span><span class="s0">current</span><span class="s2">.</span><span class="s0">getPriority</span><span class="s2">())) {</span>
+
+                    <span class="s0">sorted</span><span class="s2">.</span><span class="s0">set</span><span class="s2">(</span><span class="s0">j </span><span class="s2">+ </span><span class="s3">1</span><span class="s2">, </span><span class="s0">sorted</span><span class="s2">.</span><span class="s0">get</span><span class="s2">(</span><span class="s0">j</span><span class="s2">));</span>
+                    <span class="s0">j</span><span class="s2">--;</span>
+                <span class="s2">}</span>
+
+                <span class="s0">sorted</span><span class="s2">.</span><span class="s0">set</span><span class="s2">(</span><span class="s0">j </span><span class="s2">+ </span><span class="s3">1</span><span class="s2">, </span><span class="s0">current</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">return </span><span class="s0">sorted</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">private int </span><span class="s0">getPriorityRank</span><span class="s2">(</span><span class="s0">String priority</span><span class="s2">) {</span>
+            <span class="s1">if </span><span class="s2">(</span><span class="s0">priority</span><span class="s2">.</span><span class="s0">equalsIgnoreCase</span><span class="s2">(</span><span class="s4">&quot;High&quot;</span><span class="s2">)) {</span>
+                <span class="s1">return </span><span class="s3">1</span><span class="s2">;</span>
+            <span class="s2">} </span><span class="s1">else if </span><span class="s2">(</span><span class="s0">priority</span><span class="s2">.</span><span class="s0">equalsIgnoreCase</span><span class="s2">(</span><span class="s4">&quot;Medium&quot;</span><span class="s2">)) {</span>
+                <span class="s1">return </span><span class="s3">2</span><span class="s2">;</span>
+            <span class="s2">} </span><span class="s1">else if </span><span class="s2">(</span><span class="s0">priority</span><span class="s2">.</span><span class="s0">equalsIgnoreCase</span><span class="s2">(</span><span class="s4">&quot;Low&quot;</span><span class="s2">)) {</span>
+                <span class="s1">return </span><span class="s3">3</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s1">return </span><span class="s3">4</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+    <span class="s2">}</span>
+
+
+</pre>
+</body>
+</html>

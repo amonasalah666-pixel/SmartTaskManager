@@ -1,0 +1,129 @@
+<html>
+<head>
+<title>Main.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Main.java</font>
+</center></td></tr></table>
+<pre>
+<span class="s1">import </span><span class="s0">java</span><span class="s2">.</span><span class="s0">util</span><span class="s2">.</span><span class="s0">ArrayList</span><span class="s2">;</span>
+
+<span class="s1">public class </span><span class="s0">Main </span><span class="s2">{</span>
+
+    <span class="s1">public static void </span><span class="s0">main</span><span class="s2">(</span><span class="s0">String</span><span class="s2">[] </span><span class="s0">args</span><span class="s2">) {</span>
+
+        <span class="s0">TaskManager manager </span><span class="s2">= </span><span class="s1">new </span><span class="s0">TaskManager</span><span class="s2">();</span>
+
+        <span class="s0">Task task1 </span><span class="s2">= </span><span class="s1">new </span><span class="s0">Task</span><span class="s2">(</span>
+                <span class="s3">1</span><span class="s2">,</span>
+                <span class="s4">&quot;Study Java&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;Review OOP concepts&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;High&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;2026-11-01&quot;</span>
+        <span class="s2">);</span>
+
+        <span class="s0">Task task2 </span><span class="s2">= </span><span class="s1">new </span><span class="s0">Task</span><span class="s2">(</span>
+                <span class="s3">2</span><span class="s2">,</span>
+                <span class="s4">&quot;Finish Project&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;Complete Smart Task Manager&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;High&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;2026-11-05&quot;</span>
+        <span class="s2">);</span>
+
+        <span class="s0">Task task3 </span><span class="s2">= </span><span class="s1">new </span><span class="s0">Task</span><span class="s2">(</span>
+                <span class="s3">3</span><span class="s2">,</span>
+                <span class="s4">&quot;Read Lecture&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;Review Data Structures&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;Medium&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;2026-11-03&quot;</span>
+        <span class="s2">);</span>
+
+        <span class="s0">Task task4 </span><span class="s2">= </span><span class="s1">new </span><span class="s0">Task</span><span class="s2">(</span>
+                <span class="s3">4</span><span class="s2">,</span>
+                <span class="s4">&quot;Watch Movie&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;Relax after studying&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;Low&quot;</span><span class="s2">,</span>
+                <span class="s4">&quot;2026-11-07&quot;</span>
+        <span class="s2">);</span>
+
+        <span class="s0">manager</span><span class="s2">.</span><span class="s0">addTask</span><span class="s2">(</span><span class="s0">task1</span><span class="s2">);</span>
+        <span class="s0">manager</span><span class="s2">.</span><span class="s0">addTask</span><span class="s2">(</span><span class="s0">task2</span><span class="s2">);</span>
+        <span class="s0">manager</span><span class="s2">.</span><span class="s0">addTask</span><span class="s2">(</span><span class="s0">task3</span><span class="s2">);</span>
+        <span class="s0">manager</span><span class="s2">.</span><span class="s0">addTask</span><span class="s2">(</span><span class="s0">task4</span><span class="s2">);</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;===== SMART TASK MANAGER =====&quot;</span><span class="s2">);</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">All Tasks:&quot;</span><span class="s2">);</span>
+
+        <span class="s1">for </span><span class="s2">(</span><span class="s0">Task task </span><span class="s2">: </span><span class="s0">manager</span><span class="s2">.</span><span class="s0">getAllTasks</span><span class="s2">()) {</span>
+            <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s0">task</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Search Result for 'Java':&quot;</span><span class="s2">);</span>
+
+        <span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">results </span><span class="s2">= </span><span class="s0">manager</span><span class="s2">.</span><span class="s0">searchTasks</span><span class="s2">(</span><span class="s4">&quot;Java&quot;</span><span class="s2">);</span>
+
+        <span class="s1">for </span><span class="s2">(</span><span class="s0">Task task </span><span class="s2">: </span><span class="s0">results</span><span class="s2">) {</span>
+            <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s0">task</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Tasks Sorted by Priority:&quot;</span><span class="s2">);</span>
+
+        <span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">sortedTasks </span><span class="s2">= </span><span class="s0">manager</span><span class="s2">.</span><span class="s0">sortTasksByPriority</span><span class="s2">();</span>
+
+        <span class="s1">for </span><span class="s2">(</span><span class="s0">Task task </span><span class="s2">: </span><span class="s0">sortedTasks</span><span class="s2">) {</span>
+            <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s0">task</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Find Task with ID 2:&quot;</span><span class="s2">);</span>
+
+        <span class="s0">Task found </span><span class="s2">= </span><span class="s0">manager</span><span class="s2">.</span><span class="s0">findTaskById</span><span class="s2">(</span><span class="s3">2</span><span class="s2">);</span>
+
+        <span class="s1">if </span><span class="s2">(</span><span class="s0">found </span><span class="s2">!= </span><span class="s1">null</span><span class="s2">) {</span>
+            <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s0">found</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s1">else </span><span class="s2">{</span>
+            <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Task not found.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Toggle Task 1 Status:&quot;</span><span class="s2">);</span>
+
+        <span class="s0">manager</span><span class="s2">.</span><span class="s0">toggleTaskStatus</span><span class="s2">(</span><span class="s3">1</span><span class="s2">);</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span>
+                <span class="s4">&quot;Task 1 completed: &quot; </span><span class="s2">+</span>
+                        <span class="s0">manager</span><span class="s2">.</span><span class="s0">findTaskById</span><span class="s2">(</span><span class="s3">1</span><span class="s2">).</span><span class="s0">isCompleted</span><span class="s2">()</span>
+        <span class="s2">);</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Delete Task 4:&quot;</span><span class="s2">);</span>
+
+        <span class="s1">boolean </span><span class="s0">deleted </span><span class="s2">= </span><span class="s0">manager</span><span class="s2">.</span><span class="s0">deleteTask</span><span class="s2">(</span><span class="s3">4</span><span class="s2">);</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Deleted successfully: &quot; </span><span class="s2">+ </span><span class="s0">deleted</span><span class="s2">);</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;</span><span class="s1">\n</span><span class="s4">Remaining Tasks:&quot;</span><span class="s2">);</span>
+
+        <span class="s1">for </span><span class="s2">(</span><span class="s0">Task task </span><span class="s2">: </span><span class="s0">manager</span><span class="s2">.</span><span class="s0">getAllTasks</span><span class="s2">()) {</span>
+            <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s0">task</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s0">TaskStorage</span><span class="s2">.</span><span class="s0">saveTasks</span><span class="s2">(</span><span class="s0">manager</span><span class="s2">.</span><span class="s0">getAllTasks</span><span class="s2">());</span>
+
+        <span class="s0">ArrayList</span><span class="s2">&lt;</span><span class="s0">Task</span><span class="s2">&gt; </span><span class="s0">loadedTasks </span><span class="s2">= </span><span class="s0">TaskStorage</span><span class="s2">.</span><span class="s0">loadTasks</span><span class="s2">();</span>
+
+        <span class="s0">System</span><span class="s2">.</span><span class="s0">out</span><span class="s2">.</span><span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Loaded tasks: &quot; </span><span class="s2">+ </span><span class="s0">loadedTasks</span><span class="s2">.</span><span class="s0">size</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
